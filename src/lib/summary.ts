@@ -1,11 +1,11 @@
 import { getDestination, type Leg } from '@/data/dataset';
 import { legsOf, stopsOf, travelMinutes, type PlannedLeg, type Trip } from '@/lib/plan';
 import { NIGHT_COUNT } from '@/lib/trip';
-import { ferryDrives, type Difficulty } from '@/types/data';
+import { ferryDrives, type Difficulty, type TrainLeg } from '@/types/data';
 
 /** Driving in one kind of car: the rental the traveller drives, or someone else's. */
 export interface CarTotals {
-  /** Drives, a ferry's drive to its pier included. */
+  /** Drives, a ferry's drive to its pier and the drive on from a train included. */
   drives: number;
   km: number;
   winterMin: number;
@@ -52,14 +52,26 @@ const carTotals = (drives: Leg[]): CarTotals => ({
   withFerry: drives.filter((leg) => leg.factors.ferry).length,
 });
 
-/** The driving a leg involves: all of it by road, a ferry's drive to or from its pier, or none. */
+/**
+ * The driving a leg involves: all of it by road, a ferry's drive to or from its pier, the drive on
+ * from a train, or none.
+ */
 const drivesOf = (planned: PlannedLeg): Leg[] => {
   if (planned.mode === 'road') return planned.road ? [planned.road] : [];
   if (planned.mode === 'ferry' && planned.ferry) {
     return ferryDrives(planned.ferry).map((drive) => ({ ...drive, estimated: false }));
   }
+  if (planned.mode === 'train-drive' && planned.trainDrive) return [planned.trainDrive.drive];
   return [];
 };
+
+/** The train a leg involves: all of it, or the ride to where the car is picked up. */
+const trainsOf = (planned: PlannedLeg): TrainLeg[] =>
+  planned.mode === 'train' && planned.train
+    ? [planned.train]
+    : planned.mode === 'train-drive' && planned.trainDrive
+      ? [planned.trainDrive.train]
+      : [];
 
 export const summarize = (trip: Trip): TripSummary => {
   const { plan, rental } = trip;
@@ -77,9 +89,10 @@ export const summarize = (trip: Trip): TripSummary => {
       issues.push(`${destination.name} is visited more than once.`);
     }
   }
-  for (const planned of legs) {
-    // Only where the traveller drives: someone else's car is theirs to judge.
-    if (planned.mode === 'road' && planned.rental && planned.road!.winterDurationMin > 6 * 60) {
+  // Only where the traveller drives: someone else's car is theirs to judge.
+  for (const planned of legs.filter((leg) => leg.rental)) {
+    const drivingMin = drivesOf(planned).reduce((sum, drive) => sum + drive.winterDurationMin, 0);
+    if (drivingMin > 6 * 60) {
       const from = getDestination(planned.from)?.name ?? planned.from;
       const to = getDestination(planned.to)?.name ?? planned.to;
       issues.push(`${from} → ${to} is over 6 hours of winter driving in one day.`);
@@ -88,9 +101,7 @@ export const summarize = (trip: Trip): TripSummary => {
 
   const rentalDrives = legs.filter((planned) => planned.rental).flatMap(drivesOf);
   const otherDrives = legs.filter((planned) => !planned.rental).flatMap(drivesOf);
-  const trains = legs.flatMap((planned) =>
-    planned.mode === 'train' && planned.train ? [planned.train] : [],
-  );
+  const trains = legs.flatMap(trainsOf);
   const ferries = legs.flatMap((planned) =>
     planned.mode === 'ferry' && planned.ferry ? [planned.ferry] : [],
   );

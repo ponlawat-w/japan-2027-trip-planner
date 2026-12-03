@@ -35,10 +35,12 @@ const LegChip: FC<LegChipProps> = ({ leg: planned, variant, onOpen, style }) => 
   const highlighted = usePlanStore((state) => state.highlightedLeg === planned.index);
   const setHighlightedLeg = usePlanStore((state) => state.setHighlightedLeg);
   const units = usePreferencesStore((state) => state.units);
-  const { road, train, ferry } = planned;
+  const { road, train, ferry, trainDrive } = planned;
   const byTrain = planned.mode === 'train' && !!train;
   const byFerry = planned.mode === 'ferry' && !!ferry;
-  if (!byTrain && !byFerry && !road) return null;
+  const byTrainDrive = planned.mode === 'train-drive' && !!trainDrive;
+  const byRoad = !byTrain && !byFerry && !byTrainDrive;
+  if (byRoad && !road) return null;
 
   const interaction = {
     onClick: onOpen,
@@ -47,35 +49,54 @@ const LegChip: FC<LegChipProps> = ({ leg: planned, variant, onOpen, style }) => 
     onFocus: () => setHighlightedLeg(planned.index),
     onBlur: () => setHighlightedLeg(null),
   };
-  const choice = train || ferry ? ' Click to choose how to travel.' : '';
+  const choice = train || ferry || trainDrive ? ' Click to choose how to travel.' : '';
   const ferryDriveMin = byFerry
     ? ferryDrives(ferry).reduce((sum, drive) => sum + drive.winterDurationMin, 0)
     : 0;
-  const title = byTrain
-    ? `Train: ${formatDuration(train.durationMin)}, ${train.segments.map((segment) => SERVICE_LABELS[segment.service]).join(' › ')} (${formatChanges(train)}), ${formatDistance(train.distanceKm, units)}.${choice}`
-    : byFerry
-      ? `Ferry: ${formatDuration(ferry.durationMin)} door to door, ${ferry.crossing.line} ${formatDuration(ferry.crossing.rideMin)} (¥${ferry.crossing.fareYen.toLocaleString()})${ferryDriveMin > 0 ? ` with ${formatDuration(ferryDriveMin)} of driving` : ''}.${choice}`
-      : `${carLabel(planned.rental)}: ${formatDuration(road!.winterDurationMin)} in winter conditions, ${formatDistance(road!.distanceKm, units)}, difficulty ${road!.difficulty}/5.${choice}`;
-  const estimated = !byTrain && !byFerry && road!.estimated;
+  const title = byTrainDrive
+    ? `Train + car: ${formatDuration(trainDrive.durationMin)}, ${trainDrive.train.segments.map((segment) => SERVICE_LABELS[segment.service]).join(' › ')} to ${trainDrive.train.segments.at(-1)!.to.name} (${formatDuration(trainDrive.train.durationMin)}), then ${carLabel(planned.rental).toLowerCase()} ${formatDuration(trainDrive.drive.winterDurationMin)} in winter conditions, ${formatDistance(trainDrive.drive.distanceKm, units)}, difficulty ${trainDrive.drive.difficulty}/5.${choice}`
+    : byTrain
+      ? `Train: ${formatDuration(train.durationMin)}, ${train.segments.map((segment) => SERVICE_LABELS[segment.service]).join(' › ')} (${formatChanges(train)}), ${formatDistance(train.distanceKm, units)}.${choice}`
+      : byFerry
+        ? `Ferry: ${formatDuration(ferry.durationMin)} door to door, ${ferry.crossing.line} ${formatDuration(ferry.crossing.rideMin)} (¥${ferry.crossing.fareYen.toLocaleString()})${ferryDriveMin > 0 ? ` with ${formatDuration(ferryDriveMin)} of driving` : ''}.${choice}`
+        : `${carLabel(planned.rental)}: ${formatDuration(road!.winterDurationMin)} in winter conditions, ${formatDistance(road!.distanceKm, units)}, difficulty ${road!.difficulty}/5.${choice}`;
+  const drive = byTrainDrive ? trainDrive.drive : byRoad ? road! : undefined;
+  const estimated = !!drive?.estimated;
   const chipClassName = cn(
     'flex items-center gap-1 rounded-md border leading-tight transition-colors',
     highlighted ? 'border-base-content/40 bg-base-300' : 'border-base-300 bg-base-200/60',
     estimated && 'border-dashed',
   );
-  const Icon = byTrain ? TrainFront : byFerry ? Ship : Car;
-  const minutes = byTrain
-    ? train.durationMin
-    : byFerry
-      ? ferry.durationMin
-      : road!.winterDurationMin;
+  const Icon = byTrain || byTrainDrive ? TrainFront : byFerry ? Ship : Car;
+  const minutes = byTrainDrive
+    ? trainDrive.durationMin
+    : byTrain
+      ? train.durationMin
+      : byFerry
+        ? ferry.durationMin
+        : road!.winterDurationMin;
   /** The icon's own colour, where it says more than the icon: a ferry, or the rental car. */
-  const accent = byFerry ? FERRY_COLOR : !byTrain && planned.rental ? RENTAL_COLOR : undefined;
+  const accent = byFerry ? FERRY_COLOR : byRoad && planned.rental ? RENTAL_COLOR : undefined;
   /** What colours the icon on a phone: the drive's difficulty, or the ferry's own colour. */
   const iconColor = byFerry
     ? FERRY_COLOR
-    : byTrain
+    : byTrain || byTrainDrive
       ? undefined
       : DIFFICULTY_COLORS[road!.difficulty];
+  /** After a train, the car picked up at its end: in the rental's colour, or by difficulty on a phone. */
+  const driveIcon = (className: string, mini = false) =>
+    byTrainDrive && (
+      <Car
+        className={cn(className, 'shrink-0')}
+        style={{
+          color: mini
+            ? DIFFICULTY_COLORS[trainDrive.drive.difficulty]
+            : planned.rental
+              ? RENTAL_COLOR
+              : undefined,
+        }}
+      />
+    );
 
   if (variant === 'mini') {
     return (
@@ -86,6 +107,7 @@ const LegChip: FC<LegChipProps> = ({ leg: planned, variant, onOpen, style }) => 
         {...interaction}
       >
         <Icon className="h-2.5 w-2.5 shrink-0" style={{ color: iconColor }} />
+        {driveIcon('h-2.5 w-2.5', true)}
         <span className="truncate">
           {estimated && '≈'}
           {formatDuration(minutes).replace(' min', 'm')}
@@ -108,11 +130,15 @@ const LegChip: FC<LegChipProps> = ({ leg: planned, variant, onOpen, style }) => 
             className="h-3 w-3 shrink-0 opacity-70"
             style={accent ? { color: accent, opacity: 1 } : undefined}
           />
-          <span className="truncate">{formatDuration(minutes)}</span>
-          {!byTrain && !byFerry && (
+          {driveIcon('h-3 w-3')}
+          <span className="truncate">
+            {byTrainDrive && estimated && '≈'}
+            {formatDuration(minutes)}
+          </span>
+          {drive && (
             <span
               className="h-2 w-2 shrink-0 rounded-full"
-              style={{ backgroundColor: DIFFICULTY_COLORS[road!.difficulty] }}
+              style={{ backgroundColor: DIFFICULTY_COLORS[drive.difficulty] }}
             />
           )}
         </span>
@@ -121,6 +147,11 @@ const LegChip: FC<LegChipProps> = ({ leg: planned, variant, onOpen, style }) => 
             <>
               <ServiceStrip leg={train} />
               {train.segments.length > 1 && <span>{formatChanges(train)}</span>}
+            </>
+          ) : byTrainDrive ? (
+            <>
+              <ServiceStrip leg={trainDrive.train} />
+              {formatDistance(trainDrive.drive.distanceKm, units)}
             </>
           ) : byFerry ? (
             formatDistance(ferry.distanceKm, units)
@@ -150,9 +181,22 @@ const LegChip: FC<LegChipProps> = ({ leg: planned, variant, onOpen, style }) => 
           className="h-3.5 w-3.5 shrink-0 opacity-70"
           style={accent ? { color: accent, opacity: 1 } : undefined}
         />
+        {driveIcon('h-3.5 w-3.5')}
         {estimated && '≈ '}
         {formatDuration(minutes)}
-        {byTrain ? (
+        {byTrainDrive ? (
+          <>
+            <ServiceStrip leg={trainDrive.train} className="mx-0.5" />
+            <span className="text-base-content/50">
+              then {formatDistance(trainDrive.drive.distanceKm, units)}
+            </span>
+            <DifficultyBadge
+              difficulty={trainDrive.drive.difficulty}
+              estimated={estimated}
+              compact
+            />
+          </>
+        ) : byTrain ? (
           <>
             <ServiceStrip leg={train} className="mx-0.5" />
             <span className="text-base-content/50">{formatChanges(train)}</span>

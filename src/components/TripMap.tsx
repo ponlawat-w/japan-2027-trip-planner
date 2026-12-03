@@ -7,7 +7,7 @@ import {
   loadLegGeometry,
   loadTrainGeometry,
 } from '@/data/dataset';
-import { legsOf, stopsOf } from '@/lib/plan';
+import { legsOf, stopsOf, type PlannedLeg } from '@/lib/plan';
 import {
   DIFFICULTY_COLORS,
   DIFFICULTY_LABELS,
@@ -36,6 +36,36 @@ const geometryKey = (mode: TransportMode, from: string, to: string) =>
   `${mode}:${legKey(from, to)}`;
 
 const DIFFICULTIES: Difficulty[] = [1, 2, 3, 4, 5];
+
+interface GeometryRequest {
+  mode: Exclude<TransportMode, 'train-drive'>;
+  from: string;
+  to: string;
+}
+
+/** The lines a leg is drawn from: its own, or for a train then a drive, the train's and the drive's. */
+const getGeometryRequests = (planned: PlannedLeg): GeometryRequest[] =>
+  planned.mode === 'train-drive' && planned.trainDrive
+    ? [
+        { mode: 'train', from: planned.from, to: planned.trainDrive.hub },
+        { mode: 'road', from: planned.trainDrive.hub, to: planned.to },
+      ]
+    : [
+        {
+          mode: planned.mode === 'train-drive' ? 'road' : planned.mode,
+          from: planned.from,
+          to: planned.to,
+        },
+      ];
+
+const GEOMETRY_LOADERS: Record<
+  GeometryRequest['mode'],
+  (from: string, to: string) => Promise<LegGeometry | TrainGeometry | FerryGeometry | null>
+> = {
+  road: loadLegGeometry,
+  train: loadTrainGeometry,
+  ferry: loadFerryGeometry,
+};
 
 const Legend: FC<{ ref: Ref<HTMLDivElement> }> = ({ ref }) => (
   <div
@@ -138,16 +168,10 @@ const TripMap: FC = () => {
   // Lines load lazily, a chunk per leg; each arrival redraws the route with what is in so far.
   useEffect(() => {
     let cancelled = false;
-    for (const { from, to, mode } of legs) {
+    for (const { from, to, mode } of legs.flatMap(getGeometryRequests)) {
       const key = geometryKey(mode, from, to);
       if (geometries.has(key)) continue;
-      const load =
-        mode === 'train'
-          ? loadTrainGeometry
-          : mode === 'ferry'
-            ? loadFerryGeometry
-            : loadLegGeometry;
-      load(from, to).then((geometry: LegGeometry | TrainGeometry | FerryGeometry | null) => {
+      GEOMETRY_LOADERS[mode](from, to).then((geometry) => {
         if (!cancelled) setGeometries((current) => new Map(current).set(key, geometry));
       });
     }
@@ -166,6 +190,27 @@ const TripMap: FC = () => {
             index: planned.index,
             train: planned.train,
             geometry: geometry as TrainGeometry | null,
+          },
+        ];
+      }
+      if (planned.mode === 'train-drive' && planned.trainDrive) {
+        const { hub, to, train, drive } = planned.trainDrive;
+        const hubDestination = getDestination(hub);
+        const toDestination = getDestination(to);
+        if (!hubDestination || !toDestination) return [];
+        return [
+          {
+            mode: 'train-drive',
+            index: planned.index,
+            train,
+            trainGeometry:
+              (geometries.get(geometryKey('train', planned.from, hub)) as TrainGeometry | null) ??
+              null,
+            hub: hubDestination,
+            to: toDestination,
+            driveGeometry:
+              (geometries.get(geometryKey('road', hub, to)) as LegGeometry | null) ?? null,
+            difficulty: drive.difficulty,
           },
         ];
       }

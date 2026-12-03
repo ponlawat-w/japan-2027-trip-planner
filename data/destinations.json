@@ -129,5 +129,15 @@
     "lon": 136.7333,
     "rating": 3,
     "note": "Theme park with Nagashima Onsen; resort hotels (Hanamizuki, Hotel Nagashima, Garden Hotel Olive) next to it"
+  },
+  {
+    "id": "biwa",
+    "name": "Biwa (East Shore)",
+    "nameJa": "琵琶湖東岸（米原）",
+    "kind": "city",
+    "lat": 35.3148,
+    "lon": 136.29,
+    "rating": 3,
+    "note": "Point at Maibara Station (Tokaido Shinkansen); Hikone Castle 6 km south, Nagahama 8 km north"
   }
 ]

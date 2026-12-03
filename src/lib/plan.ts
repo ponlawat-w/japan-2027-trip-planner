@@ -1,4 +1,12 @@
-import { AIRPORT, getFerryLeg, getLeg, getTrainLeg, type Leg } from '@/data/dataset';
+import {
+  AIRPORT,
+  getFerryLeg,
+  getLeg,
+  getTrainDriveLeg,
+  getTrainLeg,
+  type Leg,
+  type TrainDriveLeg,
+} from '@/data/dataset';
 import { DAY_COUNT, FLIGHT_DAY, NIGHT_COUNT } from '@/lib/trip';
 import { legKey, type FerryLeg, type TrainLeg, type TransportMode } from '@/types/data';
 
@@ -195,26 +203,53 @@ export const stopsOf = (plan: Plan): Stop[] => {
   return stops;
 };
 
+/** What decides a leg's options and default, beyond the pair of places: the day's rental. */
+export interface LegDay {
+  /** The day is in the rental period. */
+  rentalDay: boolean;
+  /** The rental is picked up this day: the day a train to the hub and the car from there fits. */
+  pickupDay: boolean;
+}
+
+/** A leg's day as the rental sees it. */
+export const legDayOf = (rental: Rental | null, day: number): LegDay => ({
+  rentalDay: isRentalDay(rental, day),
+  pickupDay: !!rental && rental.from === day,
+});
+
 /**
- * The car on a rental day: it is there to be driven. Otherwise the train where the CLI computed
- * one: less tiring than a winter drive, and usually faster. Never the ferry: it is an option to
- * choose, not something to fall into.
+ * On the day the rental is picked up, the train to its hub and the car from there, where that is
+ * offered. Otherwise the car on a rental day: it is there to be driven. Otherwise the train where
+ * the CLI computed one: less tiring than a winter drive, and usually faster. Never the ferry: it is
+ * an option to choose, not something to fall into.
  */
-export const defaultMode = (from: string, to: string, rentalDay: boolean): TransportMode =>
-  !rentalDay && getTrainLeg(from, to) ? 'train' : 'road';
+export const defaultMode = (from: string, to: string, legDay: LegDay): TransportMode =>
+  legDay.pickupDay && getTrainDriveLeg(from, to)
+    ? 'train-drive'
+    : !legDay.rentalDay && getTrainLeg(from, to)
+      ? 'train'
+      : 'road';
 
 /** Whether a leg can be travelled this way: every leg by road, the others where computed. */
-export const canTravelBy = (mode: TransportMode, from: string, to: string): boolean =>
-  mode === 'road' || !!(mode === 'train' ? getTrainLeg(from, to) : getFerryLeg(from, to));
+export const canTravelBy = (
+  mode: TransportMode,
+  from: string,
+  to: string,
+  legDay: LegDay,
+): boolean =>
+  mode === 'road' ||
+  (mode === 'train' && !!getTrainLeg(from, to)) ||
+  (mode === 'ferry' && !!getFerryLeg(from, to)) ||
+  (mode === 'train-drive' && legDay.pickupDay && !!getTrainDriveLeg(from, to));
 
 /** The mode a leg is travelled by: the person's choice if it is still possible, or the default. */
 export const modeOf = (
   chosen: TransportMode | undefined,
   from: string,
   to: string,
-  rentalDay: boolean,
+  legDay: LegDay,
 ): TransportMode =>
-  chosen && canTravelBy(chosen, from, to) ? chosen : defaultMode(from, to, rentalDay);
+  chosen && canTravelBy(chosen, from, to, legDay) ? chosen : defaultMode(from, to, legDay);
 
 /**
  * Records how the leg on `day` is travelled: on the stay it arrives at, or as the way home on the
@@ -255,20 +290,28 @@ export interface PlannedLeg {
   train: TrainLeg | undefined;
   /** The ferry option, where one is listed. */
   ferry: FerryLeg | undefined;
+  /** The train to the hub and the rental car from there, on the day it is picked up. */
+  trainDrive: TrainDriveLeg | undefined;
   /**
-   * The day is in the rental period, so any driving on it (the whole leg by road, or a ferry's
-   * drive to its pier) is in the rental car; otherwise it is in someone else's car.
+   * The day is in the rental period, so any driving on it (the whole leg by road, a ferry's drive
+   * to its pier, or the drive on from a train) is in the rental car; otherwise someone else's.
    */
   rental: boolean;
 }
 
 /** The leg's figures for the way it is travelled: the drive, the train or the ferry. */
 const option = (planned: PlannedLeg) =>
-  planned.mode === 'train' ? planned.train : planned.mode === 'ferry' ? planned.ferry : undefined;
+  planned.mode === 'train'
+    ? planned.train
+    : planned.mode === 'ferry'
+      ? planned.ferry
+      : planned.mode === 'train-drive'
+        ? planned.trainDrive
+        : undefined;
 
 /**
- * Time spent travelling the leg its chosen way: winter driving time, the train door to door, or
- * the ferry door to door (its drive, the wait at the pier and the crossing).
+ * Time spent travelling the leg its chosen way: winter driving time, the train door to door, the
+ * ferry door to door (its drive, the wait at the pier and the crossing), or the train then the drive.
  */
 export const travelMinutes = (planned: PlannedLeg): number | undefined =>
   planned.mode === 'road' ? planned.road?.winterDurationMin : option(planned)?.durationMin;
@@ -285,18 +328,21 @@ export const travelKm = (planned: PlannedLeg): number | undefined =>
 export const legsOf = ({ plan, homeMode, rental }: Trip): PlannedLeg[] => {
   const stops = stopsOf(plan);
   const legs: PlannedLeg[] = [];
-  const add = (from: string, to: string, day: number, chosen: TransportMode | undefined) =>
+  const add = (from: string, to: string, day: number, chosen: TransportMode | undefined) => {
+    const legDay = legDayOf(rental, day);
     legs.push({
       index: legs.length,
       from,
       to,
       day,
-      mode: modeOf(chosen, from, to, isRentalDay(rental, day)),
+      mode: modeOf(chosen, from, to, legDay),
       road: getLeg(from, to),
       train: getTrainLeg(from, to),
       ferry: getFerryLeg(from, to),
-      rental: isRentalDay(rental, day),
+      trainDrive: legDay.pickupDay ? getTrainDriveLeg(from, to) : undefined,
+      rental: legDay.rentalDay,
     });
+  };
   let previous = AIRPORT.id;
   for (const stop of stops) {
     if (stop.destinationId !== previous) {

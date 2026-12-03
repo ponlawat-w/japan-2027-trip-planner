@@ -80,6 +80,17 @@ export type MapLeg =
       ferry: FerryLeg;
       /** Null until loaded: the crossing is drawn pier to pier meanwhile. */
       geometry: FerryGeometry | null;
+    }
+  | {
+      mode: 'train-drive';
+      index: number;
+      train: TrainLeg;
+      trainGeometry: TrainGeometry | null;
+      /** Where the car is picked up, at the end of the train. */
+      hub: Destination;
+      to: Destination;
+      driveGeometry: LegGeometry | null;
+      difficulty: Difficulty;
     };
 
 /**
@@ -191,38 +202,60 @@ export class TripMapController {
     this.routeSource.clear();
     this.stationSource.clear();
     const features: Feature[] = [];
-    const line = (coordinates: [number, number][]) =>
-      new LineString(coordinates.map((coordinate) => fromLonLat(coordinate)));
     for (const leg of legs) {
       if (leg.mode === 'train') {
         features.push(...this.trainFeatures(leg));
       } else if (leg.mode === 'ferry') {
         features.push(...this.ferryFeatures(leg));
-      } else if (leg.geometry) {
-        for (const section of leg.geometry.sections) {
-          features.push(
-            new Feature({
-              geometry: line(decodePolyline6(section.line)),
-              legIndex: leg.index,
-              difficulty: section.difficulty,
-            }),
-          );
-        }
-      } else {
+      } else if (leg.mode === 'train-drive') {
         features.push(
-          new Feature({
-            geometry: line([
-              [leg.from.lon, leg.from.lat],
-              [leg.to.lon, leg.to.lat],
-            ]),
-            legIndex: leg.index,
+          ...this.trainFeatures({
+            mode: 'train',
+            index: leg.index,
+            train: leg.train,
+            geometry: leg.trainGeometry,
+          }),
+          ...this.roadFeatures({
+            mode: 'road',
+            index: leg.index,
+            from: leg.hub,
+            to: leg.to,
+            geometry: leg.driveGeometry,
             difficulty: leg.difficulty,
-            estimated: true,
           }),
         );
+      } else {
+        features.push(...this.roadFeatures(leg));
       }
     }
     this.routeSource.addFeatures(features);
+  }
+
+  /** A drive's sections by difficulty, or a dashed straight line until its line is computed. */
+  private roadFeatures(leg: Extract<MapLeg, { mode: 'road' }>): Feature[] {
+    const line = (coordinates: [number, number][]) =>
+      new LineString(coordinates.map((coordinate) => fromLonLat(coordinate)));
+    if (!leg.geometry) {
+      return [
+        new Feature({
+          geometry: line([
+            [leg.from.lon, leg.from.lat],
+            [leg.to.lon, leg.to.lat],
+          ]),
+          legIndex: leg.index,
+          difficulty: leg.difficulty,
+          estimated: true,
+        }),
+      ];
+    }
+    return leg.geometry.sections.map(
+      (section) =>
+        new Feature({
+          geometry: line(decodePolyline6(section.line)),
+          legIndex: leg.index,
+          difficulty: section.difficulty,
+        }),
+    );
   }
 
   /** A train leg's rides, and a ring at each station it stops at, labelled where trains change. */

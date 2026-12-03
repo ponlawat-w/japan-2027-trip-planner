@@ -1,5 +1,365 @@
 {
   "legs": {
+    "biwa>fukui": {
+      "from": "biwa",
+      "to": "fukui",
+      "distanceKm": 107.8,
+      "durationMin": 90,
+      "winterDurationMin": 90,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 259,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.49,
+        "snowRatio": 0.41,
+        "kmSnowyMinorRoad": 1.7,
+        "bridges": 91,
+        "tunnels": 16,
+        "kmMinorRoad": 0.3,
+        "curvinessDegPerKm": 166,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:39.002Z"
+    },
+    "biwa>gero": {
+      "from": "biwa",
+      "to": "gero",
+      "distanceKm": 153.1,
+      "durationMin": 139,
+      "winterDurationMin": 140,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 565,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.6,
+        "snowRatio": 0.27,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 61,
+        "tunnels": 38,
+        "kmMinorRoad": 0.4,
+        "curvinessDegPerKm": 158,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:37.672Z"
+    },
+    "biwa>kanazawa": {
+      "from": "biwa",
+      "to": "kanazawa",
+      "distanceKm": 183.2,
+      "durationMin": 147,
+      "winterDurationMin": 148,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 259,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.4,
+        "snowRatio": 0.39,
+        "kmSnowyMinorRoad": 1,
+        "bridges": 131,
+        "tunnels": 16,
+        "kmMinorRoad": 0.2,
+        "curvinessDegPerKm": 112,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:38.414Z"
+    },
+    "biwa>matsumoto": {
+      "from": "biwa",
+      "to": "matsumoto",
+      "distanceKm": 261.3,
+      "durationMin": 196,
+      "winterDurationMin": 200,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 880,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.72,
+        "snowRatio": 0.48,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 190,
+        "tunnels": 10,
+        "kmMinorRoad": 0.2,
+        "curvinessDegPerKm": 191,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:38.812Z"
+    },
+    "biwa>nagashima": {
+      "from": "biwa",
+      "to": "nagashima",
+      "distanceKm": 79.6,
+      "durationMin": 81,
+      "winterDurationMin": 81,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 265,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.48,
+        "snowRatio": 0.08,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 48,
+        "tunnels": 6,
+        "kmMinorRoad": 0.2,
+        "curvinessDegPerKm": 98,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:39.442Z"
+    },
+    "biwa>nagoya": {
+      "from": "biwa",
+      "to": "nagoya",
+      "distanceKm": 70,
+      "durationMin": 61,
+      "winterDurationMin": 61,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 199,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.57,
+        "snowRatio": 0.08,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 29,
+        "tunnels": 3,
+        "kmMinorRoad": 0.2,
+        "curvinessDegPerKm": 153,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:36.513Z"
+    },
+    "biwa>ngo": {
+      "from": "biwa",
+      "to": "ngo",
+      "distanceKm": 116.4,
+      "durationMin": 97,
+      "winterDurationMin": 97,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 199,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.47,
+        "snowRatio": 0.05,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 56,
+        "tunnels": 4,
+        "kmMinorRoad": 0.6,
+        "curvinessDegPerKm": 182,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:36.452Z"
+    },
+    "biwa>okuhida": {
+      "from": "biwa",
+      "to": "okuhida",
+      "distanceKm": 217.9,
+      "durationMin": 181,
+      "winterDurationMin": 187,
+      "difficulty": 4,
+      "factors": {
+        "maxElevationM": 1449,
+        "kmAbove1000m": 20.6,
+        "kmSteep": 1,
+        "freezeRatio": 0.68,
+        "snowRatio": 0.51,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 123,
+        "tunnels": 55,
+        "kmMinorRoad": 0.2,
+        "curvinessDegPerKm": 137,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:37.884Z"
+    },
+    "biwa>osaka": {
+      "from": "biwa",
+      "to": "osaka",
+      "distanceKm": 128.6,
+      "durationMin": 109,
+      "winterDurationMin": 109,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 215,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.48,
+        "snowRatio": 0.04,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 76,
+        "tunnels": 14,
+        "kmMinorRoad": 0.3,
+        "curvinessDegPerKm": 156,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:36.767Z"
+    },
+    "biwa>shiga": {
+      "from": "biwa",
+      "to": "shiga",
+      "distanceKm": 73.4,
+      "durationMin": 64,
+      "winterDurationMin": 64,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 215,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.5,
+        "snowRatio": 0.07,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 44,
+        "tunnels": 3,
+        "kmMinorRoad": 0.5,
+        "curvinessDegPerKm": 183,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:38.949Z"
+    },
+    "biwa>shirakawago": {
+      "from": "biwa",
+      "to": "shirakawago",
+      "distanceKm": 193.2,
+      "durationMin": 148,
+      "winterDurationMin": 151,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 1098,
+        "kmAbove1000m": 8,
+        "kmSteep": 0.4,
+        "freezeRatio": 0.59,
+        "snowRatio": 0.39,
+        "kmSnowyMinorRoad": 0.9,
+        "bridges": 104,
+        "tunnels": 59,
+        "kmMinorRoad": 0.7,
+        "curvinessDegPerKm": 170,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:39.343Z"
+    },
+    "biwa>suzuka": {
+      "from": "biwa",
+      "to": "suzuka",
+      "distanceKm": 91.9,
+      "durationMin": 105,
+      "winterDurationMin": 105,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 265,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.48,
+        "snowRatio": 0.07,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 61,
+        "tunnels": 6,
+        "kmMinorRoad": 0.2,
+        "curvinessDegPerKm": 105,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:36.605Z"
+    },
+    "biwa>takayama": {
+      "from": "biwa",
+      "to": "takayama",
+      "distanceKm": 182.9,
+      "durationMin": 145,
+      "winterDurationMin": 148,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 1098,
+        "kmAbove1000m": 8,
+        "kmSteep": 0,
+        "freezeRatio": 0.65,
+        "snowRatio": 0.44,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 102,
+        "tunnels": 50,
+        "kmMinorRoad": 0.3,
+        "curvinessDegPerKm": 137,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:39.253Z"
+    },
+    "biwa>tokyo": {
+      "from": "biwa",
+      "to": "tokyo",
+      "distanceKm": 414.6,
+      "durationMin": 319,
+      "winterDurationMin": 319,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 448,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.4,
+        "snowRatio": 0.07,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 334,
+        "tunnels": 65,
+        "kmMinorRoad": 0.2,
+        "curvinessDegPerKm": 171,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:37.464Z"
+    },
+    "fukui>biwa": {
+      "from": "fukui",
+      "to": "biwa",
+      "distanceKm": 107.2,
+      "durationMin": 90,
+      "winterDurationMin": 90,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 259,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.49,
+        "snowRatio": 0.41,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 88,
+        "tunnels": 17,
+        "kmMinorRoad": 0.4,
+        "curvinessDegPerKm": 134,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:35.850Z"
+    },
     "fukui>gero": {
       "from": "fukui",
       "to": "gero",
@@ -311,6 +671,30 @@
       },
       "warnings": [],
       "computedAt": "2026-10-12T01:24:18.948Z"
+    },
+    "gero>biwa": {
+      "from": "gero",
+      "to": "biwa",
+      "distanceKm": 154.5,
+      "durationMin": 141,
+      "winterDurationMin": 142,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 566,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.59,
+        "snowRatio": 0.26,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 63,
+        "tunnels": 36,
+        "kmMinorRoad": 0.3,
+        "curvinessDegPerKm": 158,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:34.510Z"
     },
     "gero>fukui": {
       "from": "gero",
@@ -624,6 +1008,30 @@
       "warnings": [],
       "computedAt": "2026-10-08T05:30:10.501Z"
     },
+    "kanazawa>biwa": {
+      "from": "kanazawa",
+      "to": "biwa",
+      "distanceKm": 182.3,
+      "durationMin": 145,
+      "winterDurationMin": 145,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 259,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.4,
+        "snowRatio": 0.39,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 128,
+        "tunnels": 18,
+        "kmMinorRoad": 0.1,
+        "curvinessDegPerKm": 105,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:35.164Z"
+    },
     "kanazawa>fukui": {
       "from": "kanazawa",
       "to": "fukui",
@@ -935,6 +1343,30 @@
       },
       "warnings": [],
       "computedAt": "2026-10-08T06:50:28.979Z"
+    },
+    "matsumoto>biwa": {
+      "from": "matsumoto",
+      "to": "biwa",
+      "distanceKm": 262.3,
+      "durationMin": 197,
+      "winterDurationMin": 201,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 880,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.72,
+        "snowRatio": 0.48,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 194,
+        "tunnels": 9,
+        "kmMinorRoad": 0.3,
+        "curvinessDegPerKm": 211,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:35.627Z"
     },
     "matsumoto>fukui": {
       "from": "matsumoto",
@@ -1248,6 +1680,30 @@
       "warnings": [],
       "computedAt": "2026-10-08T06:50:38.090Z"
     },
+    "nagashima>biwa": {
+      "from": "nagashima",
+      "to": "biwa",
+      "distanceKm": 75.6,
+      "durationMin": 88,
+      "winterDurationMin": 88,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 628,
+        "kmAbove1000m": 0,
+        "kmSteep": 0.6,
+        "freezeRatio": 0.46,
+        "snowRatio": 0.07,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 49,
+        "tunnels": 4,
+        "kmMinorRoad": 0.2,
+        "curvinessDegPerKm": 169,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:36.351Z"
+    },
     "nagashima>fukui": {
       "from": "nagashima",
       "to": "fukui",
@@ -1559,6 +2015,30 @@
       },
       "warnings": [],
       "computedAt": "2026-10-13T07:42:52.111Z"
+    },
+    "nagoya>biwa": {
+      "from": "nagoya",
+      "to": "biwa",
+      "distanceKm": 71.3,
+      "durationMin": 62,
+      "winterDurationMin": 62,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 199,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.57,
+        "snowRatio": 0.08,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 29,
+        "tunnels": 2,
+        "kmMinorRoad": 0.2,
+        "curvinessDegPerKm": 189,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:23.653Z"
     },
     "nagoya>fukui": {
       "from": "nagoya",
@@ -1872,6 +2352,30 @@
       "warnings": [],
       "computedAt": "2026-10-08T05:27:07.694Z"
     },
+    "ngo>biwa": {
+      "from": "ngo",
+      "to": "biwa",
+      "distanceKm": 115.1,
+      "durationMin": 95,
+      "winterDurationMin": 95,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 199,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.47,
+        "snowRatio": 0.05,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 56,
+        "tunnels": 3,
+        "kmMinorRoad": 0.4,
+        "curvinessDegPerKm": 206,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:23.491Z"
+    },
     "ngo>fukui": {
       "from": "ngo",
       "to": "fukui",
@@ -2183,6 +2687,30 @@
       },
       "warnings": [],
       "computedAt": "2026-10-08T05:27:04.918Z"
+    },
+    "okuhida>biwa": {
+      "from": "okuhida",
+      "to": "biwa",
+      "distanceKm": 219,
+      "durationMin": 182,
+      "winterDurationMin": 188,
+      "difficulty": 3,
+      "factors": {
+        "maxElevationM": 1449,
+        "kmAbove1000m": 20,
+        "kmSteep": 0,
+        "freezeRatio": 0.67,
+        "snowRatio": 0.5,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 124,
+        "tunnels": 53,
+        "kmMinorRoad": 0.3,
+        "curvinessDegPerKm": 144,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:34.793Z"
     },
     "okuhida>fukui": {
       "from": "okuhida",
@@ -2496,6 +3024,30 @@
       "warnings": [],
       "computedAt": "2026-10-08T05:30:50.801Z"
     },
+    "osaka>biwa": {
+      "from": "osaka",
+      "to": "biwa",
+      "distanceKm": 126.6,
+      "durationMin": 109,
+      "winterDurationMin": 109,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 212,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.51,
+        "snowRatio": 0.04,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 59,
+        "tunnels": 15,
+        "kmMinorRoad": 0.3,
+        "curvinessDegPerKm": 101,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:29.013Z"
+    },
     "osaka>fukui": {
       "from": "osaka",
       "to": "fukui",
@@ -2807,6 +3359,30 @@
       },
       "warnings": [],
       "computedAt": "2026-10-08T05:27:13.610Z"
+    },
+    "shiga>biwa": {
+      "from": "shiga",
+      "to": "biwa",
+      "distanceKm": 78.8,
+      "durationMin": 69,
+      "winterDurationMin": 69,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 213,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.51,
+        "snowRatio": 0.07,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 46,
+        "tunnels": 4,
+        "kmMinorRoad": 0.7,
+        "curvinessDegPerKm": 109,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:35.785Z"
     },
     "shiga>fukui": {
       "from": "shiga",
@@ -3120,6 +3696,30 @@
       "warnings": [],
       "computedAt": "2026-10-12T01:23:46.702Z"
     },
+    "shirakawago>biwa": {
+      "from": "shirakawago",
+      "to": "biwa",
+      "distanceKm": 194.4,
+      "durationMin": 150,
+      "winterDurationMin": 153,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 1097,
+        "kmAbove1000m": 8,
+        "kmSteep": 0,
+        "freezeRatio": 0.59,
+        "snowRatio": 0.39,
+        "kmSnowyMinorRoad": 1,
+        "bridges": 106,
+        "tunnels": 56,
+        "kmMinorRoad": 0.7,
+        "curvinessDegPerKm": 156,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:36.215Z"
+    },
     "shirakawago>fukui": {
       "from": "shirakawago",
       "to": "fukui",
@@ -3431,6 +4031,30 @@
       },
       "warnings": [],
       "computedAt": "2026-10-12T09:24:36.300Z"
+    },
+    "suzuka>biwa": {
+      "from": "suzuka",
+      "to": "biwa",
+      "distanceKm": 82,
+      "durationMin": 112,
+      "winterDurationMin": 112,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 625,
+        "kmAbove1000m": 0,
+        "kmSteep": 1.4,
+        "freezeRatio": 0.51,
+        "snowRatio": 0.07,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 63,
+        "tunnels": 4,
+        "kmMinorRoad": 0.1,
+        "curvinessDegPerKm": 133,
+        "ferry": false,
+        "toll": false
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:28.587Z"
     },
     "suzuka>fukui": {
       "from": "suzuka",
@@ -3744,6 +4368,30 @@
       "warnings": [],
       "computedAt": "2026-10-08T05:27:10.429Z"
     },
+    "takayama>biwa": {
+      "from": "takayama",
+      "to": "biwa",
+      "distanceKm": 183.9,
+      "durationMin": 146,
+      "winterDurationMin": 149,
+      "difficulty": 2,
+      "factors": {
+        "maxElevationM": 1096,
+        "kmAbove1000m": 8,
+        "kmSteep": 0,
+        "freezeRatio": 0.64,
+        "snowRatio": 0.43,
+        "kmSnowyMinorRoad": 1,
+        "bridges": 104,
+        "tunnels": 47,
+        "kmMinorRoad": 0.3,
+        "curvinessDegPerKm": 160,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:36.123Z"
+    },
     "takayama>fukui": {
       "from": "takayama",
       "to": "fukui",
@@ -4055,6 +4703,30 @@
       },
       "warnings": [],
       "computedAt": "2026-10-12T09:24:25.743Z"
+    },
+    "tokyo>biwa": {
+      "from": "tokyo",
+      "to": "biwa",
+      "distanceKm": 418.6,
+      "durationMin": 321,
+      "winterDurationMin": 321,
+      "difficulty": 1,
+      "factors": {
+        "maxElevationM": 449,
+        "kmAbove1000m": 0,
+        "kmSteep": 0,
+        "freezeRatio": 0.4,
+        "snowRatio": 0.07,
+        "kmSnowyMinorRoad": 0,
+        "bridges": 343,
+        "tunnels": 59,
+        "kmMinorRoad": 0.1,
+        "curvinessDegPerKm": 180,
+        "ferry": false,
+        "toll": true
+      },
+      "warnings": [],
+      "computedAt": "2026-12-03T14:14:34.228Z"
     },
     "tokyo>fukui": {
       "from": "tokyo",

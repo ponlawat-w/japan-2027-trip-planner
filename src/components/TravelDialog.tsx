@@ -2,7 +2,8 @@ import { Car, Ship, TrainFront } from 'lucide-react';
 import { type FC, type ReactNode } from 'react';
 import DifficultyBadge from '@/components/DifficultyBadge';
 import { FerryItinerary } from '@/components/FerryRides';
-import { RoadDetails } from '@/components/LegList';
+import RoadDetails from '@/components/RoadDetails';
+import { TrainDriveItinerary } from '@/components/TrainDriveRides';
 import { ServiceStrip, TrainItinerary } from '@/components/TrainRides';
 import { getDestination } from '@/data/dataset';
 import { formatChanges, formatDistance, formatDuration } from '@/lib/format';
@@ -42,7 +43,10 @@ const Option: FC<{
   </button>
 );
 
-/** One leg: how to travel it, where a train or ferry is an option, and what that way involves. */
+/**
+ * One leg: how to travel it, where a train, a train then the car, or a ferry is an option, and what
+ * that way involves.
+ */
 const TravelDialog: FC<{ planned: PlannedLeg | undefined; onClose: () => void }> = ({
   planned,
   onClose,
@@ -52,6 +56,9 @@ const TravelDialog: FC<{ planned: PlannedLeg | undefined; onClose: () => void }>
   const from = planned && getDestination(planned.from);
   const to = planned && getDestination(planned.to);
   const choose = (mode: TransportMode) => planned && setMode(planned.day, mode);
+  const optionCount = planned
+    ? 1 + [planned.train, planned.ferry, planned.trainDrive].filter(Boolean).length
+    : 1;
 
   return (
     <Dialog open={!!planned} onOpenChange={(open) => !open && onClose()}>
@@ -65,15 +72,49 @@ const TravelDialog: FC<{ planned: PlannedLeg | undefined; onClose: () => void }>
               <DialogDescription>{dayLabel(planned.day)}</DialogDescription>
             </DialogHeader>
 
-            {(planned.train || planned.ferry) && (
+            {optionCount > 1 && (
               <div
                 className={cn(
                   'mt-4 grid gap-2',
-                  planned.train && planned.ferry ? 'grid-cols-3' : 'grid-cols-2',
+                  optionCount === 2
+                    ? 'grid-cols-2'
+                    : optionCount === 3
+                      ? 'grid-cols-3'
+                      : 'grid-cols-2 sm:grid-cols-4',
                 )}
                 role="radiogroup"
                 aria-label="How to travel"
               >
+                {planned.trainDrive && (
+                  <Option
+                    selected={planned.mode === 'train-drive'}
+                    onSelect={() => choose('train-drive')}
+                    icon={
+                      <>
+                        <TrainFront className="h-4 w-4" />
+                        <Car className="h-4 w-4" style={{ color: RENTAL_COLOR }} />
+                      </>
+                    }
+                    label="Train + car"
+                  >
+                    <span className="text-lg font-semibold tabular-nums">
+                      {planned.trainDrive.drive.estimated && '≈ '}
+                      {formatDuration(planned.trainDrive.durationMin)}
+                    </span>
+                    <span className="flex items-center gap-1.5 text-xs text-base-content/60">
+                      <ServiceStrip leg={planned.trainDrive.train} />
+                      to {getDestination(planned.trainDrive.hub)?.name}
+                    </span>
+                    <span className="flex items-center gap-1.5 text-xs text-base-content/50 tabular-nums">
+                      {formatDuration(planned.trainDrive.drive.winterDurationMin)} drive
+                      <DifficultyBadge
+                        difficulty={planned.trainDrive.drive.difficulty}
+                        estimated={planned.trainDrive.drive.estimated}
+                        compact
+                      />
+                    </span>
+                  </Option>
+                )}
                 {planned.train && (
                   <Option
                     selected={planned.mode === 'train'}
@@ -146,6 +187,8 @@ const TravelDialog: FC<{ planned: PlannedLeg | undefined; onClose: () => void }>
             <div className="mt-4">
               {planned.mode === 'train' && planned.train ? (
                 <TrainItinerary leg={planned.train} />
+              ) : planned.mode === 'train-drive' && planned.trainDrive ? (
+                <TrainDriveItinerary leg={planned.trainDrive} rental={planned.rental} />
               ) : planned.mode === 'ferry' && planned.ferry ? (
                 <>
                   <FerryItinerary leg={planned.ferry} rental={planned.rental} />
@@ -158,7 +201,7 @@ const TravelDialog: FC<{ planned: PlannedLeg | undefined; onClose: () => void }>
               ) : (
                 planned.road && (
                   <>
-                    {!planned.train && !planned.ferry && (
+                    {optionCount === 1 && (
                       <p className="mb-2 text-sm tabular-nums">
                         <Car
                           className="mr-1.5 inline h-4 w-4 opacity-70"

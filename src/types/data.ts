@@ -95,8 +95,9 @@ export interface LegGeometry {
 /**
  * How a leg is travelled. Every leg can be driven; a train is an option only where the CLI has
  * computed one, and is then the default. A ferry is an option where one is listed, never the default.
+ * `train-drive` is a train to a hub and the rental car picked up there, for the day it is picked up.
  */
-export type TransportMode = 'road' | 'train' | 'ferry';
+export type TransportMode = 'road' | 'train' | 'ferry' | 'train-drive';
 
 /**
  * The kind of train, as far as planning a day goes: `shinkansen`, or `local` for any conventional

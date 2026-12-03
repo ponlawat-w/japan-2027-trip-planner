@@ -8,7 +8,8 @@ import { legKey, type TransportMode } from '@/types/data';
  * `_` when empty — `#plan=nagoya.suzuka.suzuka=osaka.osaka:gero._.…`
  *
  * The mark between two nights is how the traveller gets to the second: `.` the default (or no leg
- * at all, within a stay), `=` by train (two rails), `~` by ferry (waves), `:` by car. A mark before
+ * at all, within a stay), `=` by train (two rails), `~` by ferry (waves), `:` by car, `=:` by train
+ * and then the rental car picked up at the end of it. A mark before
  * the first entry is the leg from the airport, and one after the last is the leg back to it. Ids
  * use letters, digits and `-`, so none of these can be mistaken for part of one.
  *
@@ -26,12 +27,18 @@ const RENTAL = 'rental';
 const EMPTY = '_';
 const OLD_PIN_MARK = /^!|!$/g;
 const DEFAULT_MARK = '.';
-const MODE_MARKS: Record<TransportMode, string> = { road: ':', train: '=', ferry: '~' };
+const MODE_MARKS: Record<TransportMode, string> = {
+  road: ':',
+  train: '=',
+  ferry: '~',
+  'train-drive': '=:',
+};
 const MARK_MODES = Object.fromEntries(
   Object.entries(MODE_MARKS).map(([mode, mark]) => [mark, mode as TransportMode]),
 );
-const MARKS = /([.:=~])/;
+const MARKS = /(=:|[.:=~])/;
 const OLD_PAIR = '~';
+const OLD_PAIR_MODES: TransportMode[] = ['road', 'train', 'ferry'];
 
 const markOf = (mode: TransportMode | null | undefined): string =>
   mode ? MODE_MARKS[mode] : DEFAULT_MARK;
@@ -74,7 +81,7 @@ const decodeNights = (encoded: string): Pick<Trip, 'plan' | 'homeMode'> => {
 /** Choices from links made before they were written into the plan: one parameter per mode. */
 const decodeOldPairs = (parameters: URLSearchParams): Record<string, TransportMode> => {
   const choices: Record<string, TransportMode> = {};
-  for (const mode of Object.keys(MODE_MARKS) as TransportMode[]) {
+  for (const mode of OLD_PAIR_MODES) {
     for (const pair of parameters.get(mode)?.split('.') ?? []) {
       const [from, to] = pair.split(OLD_PAIR);
       if (getDestination(from) && getDestination(to)) choices[legKey(from, to)] = mode;

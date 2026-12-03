@@ -37,7 +37,7 @@ const DEFAULT_PLAN: Plan = [
   'nagoya',
 ].map((destinationId) => ({ destinationId }));
 
-const MODES: TransportMode[] = ['road', 'train', 'ferry'];
+const MODES: TransportMode[] = ['road', 'train', 'ferry', 'train-drive'];
 const sanitizeMode = (mode: unknown): TransportMode | undefined =>
   MODES.includes(mode as TransportMode) ? (mode as TransportMode) : undefined;
 

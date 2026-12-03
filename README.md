@@ -46,7 +46,7 @@ npm run dev        # http://localhost:5190
   you can copy the URL at any time; **Copy link** does the same in one tap. Opening a link loads
   its plan, and undo brings back the one you had before. The plan is also saved in `localStorage`.
   The mark between two nights is how you get to the second: `.` the default, `=` train, `~`
-  ferry, `:` car; one before the first night or after the last is the leg from or back to the
+  ferry, `:` car, `=:` train then the rental car; one before the first night or after the last is the leg from or back to the
   airport — `#plan=nagoya.suzuka=osaka.osaka:gero…nagoya=&rental=4-9`. Older links with
   `&road=nagoya~tokyo` still load.
 - **km / mi** in the app bar switches distances and heights between metric and imperial. It is
@@ -61,6 +61,12 @@ npm run dev        # http://localhost:5190
   cyan. A choice belongs to the stay it arrives at, so it moves with the stay, and it stays as
   chosen when the rental's days change. Choices are part of the plan: undoable, saved, and in
   the link.
+- **Train + car into the Hida loop.** On the day the rental is picked up, a leg from Tokyo to a
+  Hida loop destination (Takayama, Okuhida, Shirakawa-go, Gero, Fukui, Kanazawa, Biwa) defaults to
+  the Tokaido Shinkansen to Nagoya and the rental car from there: the ride counts under _Train_,
+  the drive under _Rental car_. No time is counted for picking the car up. It is offered only that
+  way round and only on that day; the loop is `HIDA_LOOP_IDS` in
+  [src/data/dataset.ts](src/data/dataset.ts).
 - **Rental car.** One stretch of days with a car you drive yourself, set in the car row under the
   stays (a column beside them on a phone; a row under each week in the calendar): drag across
   its days, or tap a day to start or extend it, then drag either end; × removes it. Any car leg on

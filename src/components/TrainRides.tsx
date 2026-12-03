@@ -78,13 +78,13 @@ export const TrainItinerary: FC<{ leg: TrainLeg }> = ({ leg }) => {
   );
 };
 
-/** Train, ferry or drive, for a leg that has more than one way. */
+/** Train, train then car, ferry or drive, for a leg that has more than one way. */
 export const TravelModeSelect: FC<{ planned: PlannedLeg; className?: string }> = ({
   planned,
   className,
 }) => {
   const setMode = usePlanStore((state) => state.setMode);
-  if (!planned.train && !planned.ferry) return null;
+  if (!planned.train && !planned.ferry && !planned.trainDrive) return null;
   return (
     <select
       className={cn('select select-xs w-auto shrink-0', className)}
@@ -93,6 +93,7 @@ export const TravelModeSelect: FC<{ planned: PlannedLeg; className?: string }> =
       onClick={(event) => event.stopPropagation()}
       aria-label="How to travel"
     >
+      {planned.trainDrive && <option value="train-drive">Train + car</option>}
       {planned.train && <option value="train">Train</option>}
       {planned.ferry && <option value="ferry">Ferry</option>}
       <option value="road">{planned.rental ? 'Rental car' : 'Car'}</option>

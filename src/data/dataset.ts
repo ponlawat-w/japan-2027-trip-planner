@@ -114,6 +114,58 @@ export const getLeg = (from: string, to: string): Leg | undefined => {
 export const getTrainLeg = (from: string, to: string): TrainLeg | undefined =>
   TRAIN_MATRIX.legs[legKey(from, to)];
 
+/**
+ * The Hida loop: the mountain and Sea of Japan side of the trip, best toured by car. Its gateway
+ * from Tokyo is Nagoya, where the shinkansen meets the expressways north.
+ */
+export const HIDA_LOOP_IDS = new Set([
+  'takayama',
+  'okuhida',
+  'shirakawago',
+  'gero',
+  'fukui',
+  'kanazawa',
+  'biwa',
+]);
+
+const TRAIN_DRIVE_ORIGIN_ID = 'tokyo';
+const TRAIN_DRIVE_HUB_ID = 'nagoya';
+
+/**
+ * A train to the hub, then a drive from there in a car picked up at the station: the leg's two
+ * parts, each counted as what it is. No time is allowed for picking the car up.
+ */
+export interface TrainDriveLeg {
+  from: string;
+  to: string;
+  hub: string;
+  train: TrainLeg;
+  drive: Leg;
+  distanceKm: number;
+  /** The train door to door, then the drive in winter conditions. */
+  durationMin: number;
+}
+
+/**
+ * Tokyo to a Hida loop destination by shinkansen to Nagoya, then by car: offered only one way, on
+ * the day the rental is picked up. Undefined for any other pair.
+ */
+export const getTrainDriveLeg = (from: string, to: string): TrainDriveLeg | undefined => {
+  if (from !== TRAIN_DRIVE_ORIGIN_ID || !HIDA_LOOP_IDS.has(to)) return undefined;
+  const train = getTrainLeg(from, TRAIN_DRIVE_HUB_ID);
+  const drive = getLeg(TRAIN_DRIVE_HUB_ID, to);
+  if (!train || !drive) return undefined;
+  return {
+    from,
+    to,
+    hub: TRAIN_DRIVE_HUB_ID,
+    train,
+    drive,
+    distanceKm: Math.round((train.distanceKm + drive.distanceKm) * 10) / 10,
+    durationMin: train.durationMin + drive.winterDurationMin,
+  };
+};
+
 /** The ferry option between two destinations, where `ferry-routes.json` lists one. */
 export const getFerryLeg = (from: string, to: string): FerryLeg | undefined =>
   FERRY_MATRIX.legs[legKey(from, to)];
